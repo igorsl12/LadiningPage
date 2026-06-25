@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --header-h: 4.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    @apply bg-nevoa text-ardosia font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Foco de teclado sempre visível e de alto contraste */
+  :focus-visible {
+    @apply outline-none ring-2 ring-cume ring-offset-2 ring-offset-nevoa;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: #e0a24a;
+    color: #1f242a;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Label de "instrumento" — leitura tipo altímetro (mono) */
+  .instrument {
+    @apply font-mono text-xs uppercase tracking-instrument;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* CTA primário — o ouro mora aqui e só aqui */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-alvorada
+      px-7 py-3.5 text-base font-semibold text-ardosia
+      transition-transform duration-200 will-change-transform
+      hover:-translate-y-0.5 hover:bg-[#e9ad59]
+      focus-visible:ring-offset-current;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full
+      border border-ardosia/20 bg-transparent px-7 py-3.5 text-base font-semibold
+      text-ardosia transition-colors duration-200 hover:border-ardosia/50;
+  }
+}
+
+/* Respeita quem pediu menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
